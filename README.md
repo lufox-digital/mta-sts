@@ -18,7 +18,12 @@ To remove a mail server, change the MX records first and the file last.
 
 ## Remove this repository
 
-Remove the DNS records of `mta-sts.lufox.de` first, then the repository. Otherwise somebody else can use the name for a site on GitHub Pages.
+Senders keep the policy for the time in `max_age`, here 7 days. So the order is:
+
+1. Set `mode: none` in the file, and change the `id` in the TXT record `_mta-sts.lufox.de`.
+2. Wait 7 days.
+3. Remove the DNS records `_mta-sts.lufox.de` and `mta-sts.lufox.de`.
+4. Remove the repository last. When the DNS record points to GitHub Pages and the repository is gone, somebody else can use the name for a site.
 
 ## License
 
