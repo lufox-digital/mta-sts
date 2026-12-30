@@ -4,13 +4,13 @@ The file [`.well-known/mta-sts.txt`](.well-known/mta-sts.txt) names the mail ser
 
 The policy has the mode `testing`: the sender delivers in any case and reports a failure.
 
-GitHub Pages publishes the branch `main`. The empty file `.nojekyll` is necessary, because without it GitHub Pages leaves out the folder `.well-known`.
+GitHub Pages publishes the branch `main` at <https://mta-sts.lufox.de/.well-known/mta-sts.txt>. The file `CNAME` holds the domain. The empty file `.nojekyll` is necessary, because without it GitHub Pages leaves out the folder `.well-known`.
 
 ## Change the mail servers
 
-The file and the MX records of `lufox.de` belong together.
+The file and the MX records of `lufox.de` belong together. Our monitoring compares both with one list of the mail servers and warns our IT when one of them differs.
 
-1. Add a new mail server to the file.
+1. Add a new mail server to the file and to the list in the monitoring.
 2. Change the `id` in the TXT record `_mta-sts.lufox.de`, so that senders read the file again.
 3. Wait until the TTL of the TXT record is over. Then change the MX records.
 
