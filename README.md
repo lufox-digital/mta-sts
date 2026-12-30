@@ -16,6 +16,10 @@ The file and the MX records of `lufox.de` belong together. Our monitoring compar
 
 To remove a mail server, change the MX records first and the file last.
 
+## Remove this repository
+
+Remove the DNS records of `mta-sts.lufox.de` first, then the repository. Otherwise somebody else can use the name for a site on GitHub Pages.
+
 ## License
 
 [MIT](LICENSE)
