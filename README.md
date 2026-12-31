@@ -6,6 +6,12 @@ The policy has the mode `testing`: the sender delivers in any case and reports a
 
 GitHub Pages publishes the branch `main` at <https://mta-sts.lufox.de/.well-known/mta-sts.txt>. The file `CNAME` holds the domain. The empty file `.nojekyll` is necessary, because without it GitHub Pages leaves out the folder `.well-known`.
 
+## Get the certificate
+
+GitHub requests the certificate when the domain is set in the Pages settings. If the DNS record did not exist at that time, no request starts later by itself. Then wait until the DNS record answers, remove the domain in the Pages settings and set it again at once. Without the domain in the settings, another GitHub user can take the name. GitHub writes two commits on `main` for this, `Delete CNAME` and `Create CNAME`. When the certificate is there, check that "Enforce HTTPS" is on.
+
+Do this only while no `_mta-sts.lufox.de` record exists or the policy is in the mode `testing`, because the file can be out of reach in the meantime.
+
 ## Change the mail servers
 
 The file and the MX records of `lufox.de` belong together. Our monitoring compares both with one list of the mail servers and warns our IT when one of them differs.
